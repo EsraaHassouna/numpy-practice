@@ -1,20 +1,19 @@
 #Data Science
-#numby
+#numpy
 import numpy as np
 
 # ndim, shape, size
 #Indexing & Slicing.
-#Pairwise Indexing وCross-selection.
-#sum() وفهم axis=0 وaxis=1.
+#Pairwise Indexing & Cross-selection.
+#sum() - axis=0 - axis=1.
 
-'''    
 stu=[
     [80, 90, 75],
     [95, 85, 90],
     [70, 80, 88]
     ]
 #list*2 multiply the number of items in the list by 2
-#each ;ist will contain 6 lists not only 3
+#each list will contain 6 lists not only 3
 print("this multiply for list",stu*2)
 
 
@@ -24,17 +23,16 @@ print("the array is ",stuArray)
 
 
 
-#array*2 multiply the valeue of each item by 2
-#each list will contain 3 lists
+# array * 2 doubles each value (same shape, 3x3) -> vectorization
 #vectorization
 print("this multiply for array",stuArray*2)
 
 
 
-#number of rows in the array
+# number of dimensions (2 here: rows and columns)
 print("number of dimintions",stuArray.ndim)
 
-#matrex of (()) number of (rows,columns)
+#matrix of (()) number of (rows,columns)
 print("the shape",stuArray.shape)
 
 #number of items
@@ -46,8 +44,7 @@ print("the index of the 88 grade is ",stuArray[2,2])
 print(stuArray[1,:])
 print(stuArray[:,2])
 
-
-#And is comparision operator in bythos so not correct
+# `and` fails with arrays; `&` is bitwise AND (used with boolean masks)
 print(stuArray[0,:]&stuArray[2,:])
 
 #Fancy Indexing
@@ -69,7 +66,6 @@ print(stuArray[np.ix_([0,2], [0,2])])
 
 
 
-'''
 #########NumPy Operations#########
 
 
@@ -79,35 +75,28 @@ stuArray = np.array([
     [70, 80, 88]
 ])
 
+
 #basic math operations
 print(np.sum(stuArray))
 print(np.mean(stuArray))
 print(np.max(stuArray))
 print(np.min(stuArray))
 
-#the sum of all columns axis 0
-#will be shape in (3,0) 3 rows with one column
-#in numpy the retrun will be in 1-d array (value,)
-#if you want to keep dimentions try keepdims=True
-new=np.sum(stuArray, axis=0)
-print("the sum of all columns ",new)
+# axis=0: sum down the rows, one result per column
+# result: [245, 255, 253], shape (3,)
+# keepdims=True keeps the 2D shape: shape (1, 3)
+new = np.sum(stuArray, axis=0)
+print("the sum of all columns ", new)
 print(new.shape)
 result = np.sum(stuArray, axis=0, keepdims=True)
-print("ther dimintional result",result)
+print("the dimensional result", result)
 
 
-
-'''
-
-#the sum of all rows axis 1
-#will be shape in (3,0) 3 rows with one column
-#in numpy the retrun will be in 1-d array (value,)
-#if you want to keep dimentions try keepdims=True
-
-neww=np.sum(stuArray, axis=1)
+# axis=1: sum across the columns, one result per row
+# result: [245, 270, 238], shape (3,)
+# keepdims=True keeps the 2D shape: shape (3, 1) -> 3 rows, 1 column
+neww = np.sum(stuArray, axis=1)
 print(neww)
-print("the sum of all rows ",neww.shape)
+print("the sum of all rows ", neww.shape)
 result = np.sum(stuArray, axis=1, keepdims=True)
-print("the dimintional result",result)
-
-'''
+print("the dimensional result", result)
